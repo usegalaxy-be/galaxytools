@@ -1,4 +1,4 @@
-<tool id="smap_design" name="SMAP-design" version="0.1.0" python_template_version="3.5">
+<tool id="smap_design" name="SMAP-design" version="0.1.0+galaxy1" python_template_version="3.5">
     <requirements>
         <!--<requirement type="package">smap-design</requirement>-->
         <requirement type="package">primer3-py</requirement>
@@ -68,29 +68,28 @@
             $restrictPrimerDesign 
             --promoter '$promoter'
             --scaffold '$scaffold'
-            \$design_input_fasta \$design_input_gff3;
-        mv $output_prefix\.gff3 $gff_output;
-        mv $output_prefix\_primers.tsv $primers_output;
-        mv $output_prefix\_gRNAs.tsv $gRNA_per_gene;
-        #if $print_summary == '--summary': 
-            mv $output_prefix\_summary.tsv $summary;
-            mv $output_prefix\_summary_plot.png $summary_plot;
+            \$design_input_fasta \$design_input_gff3
+        && mv $output_prefix\.gff3 $gff_output
+        && mv $output_prefix\_primers.tsv $primers_output
+        && mv $output_prefix\_gRNAs.tsv $gRNA_per_gene
+        #if $print_summary == '--summary':
+            && mv $output_prefix\_summary.tsv $summary
+            && mv $output_prefix\_summary_plot.png $summary_plot
         #end if
         #if $bordersOnly == '-bo':
-            mv $output_prefix\_borders.gff3 $borders_output;
-            mv $output_prefix\_SMAPs.bed $borders_smaps_output;
+            && mv $output_prefix\_borders.gff3 $borders_output
+            && mv $output_prefix\_SMAPs.bed $borders_smaps_output
         #end if
         #if $print_debug == '--debug':
-            mv $output_prefix\_debug.gff3 $debug_out;
+            && mv $output_prefix\_debug.gff3 $debug_out
         #end if
         #if $allAmplicons == '--allAmplicons':
-            mv $output_prefix\_allAmplicons.gff3 $allAmplicons_gff3_output;
-            mv $output_prefix\_allAmplicons_borders.gff3 $allAmplicons_borders_output;
-            mv $output_prefix\_allAmplicons_gRNAs.tsv $allAmplicons_gRNAs_output;
-            mv $output_prefix\_allAmplicons_primers.tsv $allAmplicons_primers_output;
-            mv $output_prefix\_allAmplicons_SMAPs.bed $allAmplicons_smaps_output;
+            && mv $output_prefix\_allAmplicons.gff3 $allAmplicons_gff3_output
+            && mv $output_prefix\_allAmplicons_borders.gff3 $allAmplicons_borders_output
+            && mv $output_prefix\_allAmplicons_gRNAs.tsv $allAmplicons_gRNAs_output
+            && mv $output_prefix\_allAmplicons_primers.tsv $allAmplicons_primers_output
+            && mv $output_prefix\_allAmplicons_SMAPs.bed $allAmplicons_smaps_output
         #end if
-        ;
     ]]></command>
     <inputs>
         <conditional name="input_source_conditional">
